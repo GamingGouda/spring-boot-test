@@ -24,6 +24,8 @@ public class UserController {
         this.userService = userService;
     }
 
+    @GetMapping("/users/me")
+    public  String xx(){return "Gouda";}
     @GetMapping("/hello")
     public String testUserController() {
         return "Hello from user Controller!";
@@ -37,6 +39,7 @@ public class UserController {
     @GetMapping("/{id}")
     public Optional<User> getUserById(@PathVariable String id) throws ResponseStatusException {
         return userService.getUserById(id);
+
     }
 
     @PostMapping
